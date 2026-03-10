@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agents — VibeCode & AI Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-badge">VC</span>
+      VibeCode &amp; AI Portal
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="apps.html">Apps</a></li>
+      <li><a href="deploy.html">Deploy</a></li>
+      <li><a href="agents.html" class="active">Agents</a></li>
+    </ul>
+    <button class="nav-hamburger">☰</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="page-header">
+    <div class="container">
+      <div class="eyebrow">Agents</div>
+      <h1>AI Agents</h1>
+      <p>A dedicated area for hosted and linked AI agents is on the roadmap. Hosting model and governance framework are being defined.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+
+      <div id="agents-block"></div>
+
+      <div class="card mt-8" style="padding:36px;text-align:center;">
+        <h3 style="font-size:1.0625rem;font-weight:700;margin-bottom:10px;">What's being considered</h3>
+        <p style="color:var(--text-muted);font-size:.9rem;max-width:560px;margin:0 auto 20px;line-height:1.75;">
+          Agents may be internally hosted, externally linked, or embedded into existing tools and apps.
+          The governance model — who can register an agent, what review is required, and how agents
+          are discoverable — is part of the future roadmap.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+          <span class="badge badge-soon">Hosting model TBD</span>
+          <span class="badge badge-soon">Governance framework TBD</span>
+          <span class="badge badge-soon">Integration approach TBD</span>
+          <span class="badge badge-red">Future capability</span>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-top:32px;">
+        <div class="card">
+          <div class="card-body" style="text-align:center;padding:28px 20px;">
+            <div style="font-size:2rem;margin-bottom:10px;">🔍</div>
+            <div class="card-title">Code Review Agent</div>
+            <div class="card-desc">Automatically reviews pull requests against internal standards and flags common issues.</div>
+            <div style="margin-top:12px;"><span class="badge badge-soon">Concept only</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body" style="text-align:center;padding:28px 20px;">
+            <div style="font-size:2rem;margin-bottom:10px;">💬</div>
+            <div class="card-title">Requirements Clarifier</div>
+            <div class="card-desc">Interacts with stakeholders to clarify requirements and generate structured specs.</div>
+            <div style="margin-top:12px;"><span class="badge badge-soon">Concept only</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body" style="text-align:center;padding:28px 20px;">
+            <div style="font-size:2rem;margin-bottom:10px;">📚</div>
+            <div class="card-title">Knowledge Q&A Agent</div>
+            <div class="card-desc">Answers internal questions grounded in documentation, ADRs, and past decisions.</div>
+            <div style="margin-top:12px;"><span class="badge badge-soon">Concept only</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body" style="text-align:center;padding:28px 20px;">
+            <div style="font-size:2rem;margin-bottom:10px;">✅</div>
+            <div class="card-title">Deployment Readiness</div>
+            <div class="card-desc">Checks an app's deployment package against all prerequisites and generates a sign-off report.</div>
+            <div style="margin-top:12px;"><span class="badge badge-soon">Concept only</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">VibeCode &amp; AI Portal</div>
+    <div>Nexteer Automotive · Internal Use Only</div>
+    <div class="footer-note">Frontend-only prototype · No data is persisted</div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

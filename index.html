@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeCode & AI Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-badge">VC</span>
+      VibeCode &amp; AI Portal
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="apps.html">Apps</a></li>
+      <li><a href="deploy.html">Deploy</a></li>
+      <li><a href="agents.html">Agents</a></li>
+    </ul>
+    <button class="nav-hamburger">☰</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="container hero-inner">
+      <div class="hero-eyebrow">
+        <span class="line"></span>
+        Nexteer Internal Portal
+      </div>
+      <h1>The home for <em>VibeCoding</em><br>and AI work.</h1>
+      <p class="hero-sub">
+        Browse internal tools and apps, discover what your colleagues are building,
+        learn how to get started, and publish your own work.
+      </p>
+      <div class="hero-actions">
+        <a href="learn.html" class="btn btn-red btn-lg">Get Started →</a>
+        <a href="projects.html" class="btn btn-outline-white btn-lg">Browse Projects</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">5</div><div class="lbl">Internal Tools</div></div>
+        <div class="hero-stat"><div class="num">3</div><div class="lbl">Registered Apps</div></div>
+        <div class="hero-stat"><div class="num">3</div><div class="lbl">VibeCoders</div></div>
+        <div class="hero-stat"><div class="num">2</div><div class="lbl">Deployment Paths</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick actions -->
+  <div class="quick-bar">
+    <div class="container">
+      <div class="quick-bar-inner">
+        <a href="learn.html" class="quick-btn"><span class="quick-btn-icon">📚</span>Learn</a>
+        <a href="projects.html" class="quick-btn"><span class="quick-btn-icon">🗂</span>Projects</a>
+        <a href="people.html" class="quick-btn"><span class="quick-btn-icon">👥</span>People</a>
+        <a href="tools.html" class="quick-btn"><span class="quick-btn-icon">🔧</span>Submit Tool</a>
+        <a href="apps.html" class="quick-btn"><span class="quick-btn-icon">📦</span>Register App</a>
+        <a href="deploy.html" class="quick-btn"><span class="quick-btn-icon">🚀</span>Deploy</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured projects -->
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Featured</div>
+        <h2>What's being built</h2>
+        <p>A snapshot of the latest tools and apps from VibeCoders across Nexteer.</p>
+      </div>
+      <div class="card-grid" id="featured-projects"></div>
+      <div style="text-align:center;margin-top:28px;">
+        <a href="projects.html" class="btn btn-outline">View all projects →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- People -->
+  <div class="section" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">People</div>
+        <h2>Meet the builders</h2>
+        <p>VibeCoders who are actively contributing tools, apps, and ideas to the portal.</p>
+      </div>
+      <div class="card-grid" id="featured-people"></div>
+      <div style="text-align:center;margin-top:28px;">
+        <a href="people.html" class="btn btn-outline">View all people →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">How it works</div>
+        <h2>From idea to published</h2>
+        <p>Two paths — lightweight tools and governed apps — with clear steps from start to finish.</p>
+      </div>
+      <div class="card" style="overflow:hidden;padding:0;">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h4>Build something</h4>
+            <p>Start with a prompt, a small script, or a full application. If it's useful, it belongs here.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h4>Decide: tool or app</h4>
+            <p>Tools use the lighter publishing path. Apps require structure and go through a review process.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h4>Submit or register</h4>
+            <p>Tools publish quickly. App registrations enter a review and approval workflow.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <h4>Get listed</h4>
+            <p>Your work appears in the portal. Others can discover, use, and learn from what you've built.</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="learn.html" class="btn btn-black">Learn more →</a>
+        <a href="deploy.html" class="btn btn-outline">Deployment guide →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agents teaser -->
+  <div class="section-sm" style="background:var(--surface);border-top:1px solid var(--border);">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+      <div>
+        <div class="section-label">Coming Soon</div>
+        <h3 style="font-size:1.25rem;font-weight:800;margin-top:4px;">AI Agents</h3>
+        <p style="font-size:.9rem;color:var(--text-muted);margin-top:6px;max-width:520px;">
+          A dedicated area for hosted and linked AI agents is on the roadmap. Hosting and governance model still being defined.
+        </p>
+      </div>
+      <a href="agents.html" class="btn btn-outline">See agents page →</a>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">VibeCode &amp; AI Portal</div>
+    <div>Nexteer Automotive · Internal Use Only</div>
+    <div class="footer-note">Frontend-only prototype · No data is persisted</div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

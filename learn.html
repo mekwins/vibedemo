@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn — VibeCode & AI Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-badge">VC</span>
+      VibeCode &amp; AI Portal
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="learn.html" class="active">Learn</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="apps.html">Apps</a></li>
+      <li><a href="deploy.html">Deploy</a></li>
+      <li><a href="agents.html">Agents</a></li>
+    </ul>
+    <button class="nav-hamburger">☰</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="page-header">
+    <div class="container">
+      <div class="eyebrow">Learn</div>
+      <h1>Getting started</h1>
+      <p>Everything you need to understand the portal, how tools and apps differ, and how to contribute your own work.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="learn-grid">
+
+        <!-- Left column -->
+        <div>
+          <div class="learn-block mb-6">
+            <h3>What is VibeCoding?</h3>
+            <p>
+              VibeCoding is the practice of building internal tools and applications using AI-assisted development workflows.
+              It lowers the barrier to building useful software — any engineer, regardless of specialization, can contribute
+              a tool or experiment that makes the team more effective.
+            </p>
+            <p style="margin-top:10px;">
+              The VibeCode portal is the shared directory, publishing mechanism, and knowledge hub for all of this work.
+              It is not a deployment infrastructure — it is a record of what's being built and a starting point for
+              discovering, learning, and contributing.
+            </p>
+          </div>
+
+          <div class="learn-block mb-6">
+            <h3>Tool vs. App — what's the difference?</h3>
+            <table class="compare-table">
+              <thead>
+                <tr><th>Dimension</th><th>Tool</th><th>App</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Formality</td><td>Lightweight, sandbox-friendly</td><td>Structured, governed</td></tr>
+                <tr><td>Review</td><td>Minimal or none</td><td>Requires review &amp; approval</td></tr>
+                <tr><td>Auth</td><td>Typically not required</td><td>Usually required</td></tr>
+                <tr><td>Deployment</td><td>Qualified Web Coding Tool</td><td>Azure-Hosted App</td></tr>
+                <tr><td>Audience</td><td>Team or personal utility</td><td>Broader internal use</td></tr>
+                <tr><td>Speed to publish</td><td>Fast</td><td>Longer — includes workflow</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="tools.html" class="btn btn-red">Submit a tool →</a>
+            <a href="apps.html" class="btn btn-outline">Register an app →</a>
+            <a href="deploy.html" class="btn btn-outline">Deployment guide →</a>
+          </div>
+        </div>
+
+        <!-- Right column: FAQ -->
+        <div>
+          <h3 style="font-size:1.0625rem;font-weight:700;margin-bottom:16px;">Frequently asked questions</h3>
+
+          <div class="accordion-item">
+            <button class="accordion-btn">How do I know if what I'm building is a tool or an app? <span class="chevron">▾</span></button>
+            <div class="accordion-body"><div class="accordion-body-inner">Ask yourself: does this need authentication, a database, or internal business process integration? If yes — it's likely an app and should go through app registration. If it's a standalone utility that a teammate can open in a browser without signing in — it's probably a tool. When in doubt, start with the tool path and promote it later.</div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-btn">Do I need manager approval to publish a tool? <span class="chevron">▾</span></button>
+            <div class="accordion-body"><div class="accordion-body-inner">For tools on the lightweight path, the bar is intentionally low. Follow your team's norms around what you share internally, but there is no formal approval gate. For apps, a review and approval workflow is built into the registration process — your submission will be routed to the appropriate stakeholders.</div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-btn">What AI models or platforms can I use? <span class="chevron">▾</span></button>
+            <div class="accordion-body"><div class="accordion-body-inner">That depends on your project type and the internal policies that apply. The portal is not an AI hosting service — it's a directory. Refer to internal AI guidance documentation for which models and providers are approved for internal use. The Deployment Center covers infrastructure, not model access.</div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-btn">Can I list a project that's still experimental? <span class="chevron">▾</span></button>
+            <div class="accordion-body"><div class="accordion-body-inner">Yes. The portal includes status labels like Sandbox, Experimental, and Pilot specifically so that work at all stages can be visible. An experimental tool is more useful if others can find it, try it, and give feedback — even if it's not polished. Just be clear in your description about where it is in its lifecycle.</div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-btn">What happens after I submit an app registration? <span class="chevron">▾</span></button>
+            <div class="accordion-body"><div class="accordion-body-inner">In the real portal, your registration enters a review workflow. Reviewers assess deployment requirements, authentication needs, data handling, and infrastructure provisioning. You receive feedback and, once approved, the app is assigned a deployment path and appears in the portal directory. In this prototype, form submissions do not persist.</div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-btn">What is the Azure-hosted app path? <span class="chevron">▾</span></button>
+            <div class="accordion-body"><div class="accordion-body-inner">The Azure-hosted path is the formal deployment option for internal applications that need enterprise-grade infrastructure — authentication, persistent storage, and managed availability. Apps on this path go through the full registration and approval workflow. See the Deployment Center for the checklist and guidance.</div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-btn">How do status labels work? <span class="chevron">▾</span></button>
+            <div class="accordion-body"><div class="accordion-body-inner">Status labels communicate the maturity and governance state of a project. <strong>Sandbox</strong> = early/personal work. <strong>Experimental</strong> = being actively tested. <strong>Pilot</strong> = limited production use with a specific team. <strong>Registered App</strong> = has completed the formal registration and approval workflow.</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">VibeCode &amp; AI Portal</div>
+    <div>Nexteer Automotive · Internal Use Only</div>
+    <div class="footer-note">Frontend-only prototype · No data is persisted</div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

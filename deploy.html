@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deploy — VibeCode & AI Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-badge">VC</span>
+      VibeCode &amp; AI Portal
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="apps.html">Apps</a></li>
+      <li><a href="deploy.html" class="active">Deploy</a></li>
+      <li><a href="agents.html">Agents</a></li>
+    </ul>
+    <button class="nav-hamburger">☰</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="page-header">
+    <div class="container">
+      <div class="eyebrow">Deploy</div>
+      <h1>Deployment Center</h1>
+      <p>Two paths available depending on what you're building. Select a path to see prerequisites, guidance, and checklists.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+
+      <div class="path-grid">
+        <div class="path-card" data-path="path-azure">
+          <div class="picon">☁️</div>
+          <h3>Path A — Azure-Hosted App</h3>
+          <p>The formal path for structured internal applications. Requires authentication, infrastructure provisioning, and review approval.</p>
+        </div>
+        <div class="path-card" data-path="path-tool">
+          <div class="picon">🔧</div>
+          <h3>Path B — Qualified Web Coding Tool</h3>
+          <p>The lightweight path for tools, sandbox utilities, and personal projects that don't need enterprise infrastructure.</p>
+        </div>
+      </div>
+
+      <!-- Azure path -->
+      <div class="path-detail" id="path-azure">
+        <div style="display:grid;gap:20px;grid-template-columns:1fr 1fr;">
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-size:.875rem;font-weight:700;margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-500);">Qualifies if your app…</h3>
+              <ul class="checklist">
+                <li><span class="check-ok">✔</span>Requires Nexteer SSO or AD authentication</li>
+                <li><span class="check-ok">✔</span>Stores or processes internal business data</li>
+                <li><span class="check-ok">✔</span>Needs a database or persistent storage</li>
+                <li><span class="check-ok">✔</span>Will be used by more than one team or in production</li>
+                <li><span class="check-ok">✔</span>Needs SLA guarantees or managed availability</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-size:.875rem;font-weight:700;margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-500);">What you'll need before submitting</h3>
+              <ul class="checklist">
+                <li><span class="check-ok">✔</span>App name, purpose, and intended audience</li>
+                <li><span class="check-ok">✔</span>Business owner and technical owner identified</li>
+                <li><span class="check-ok">✔</span>Source code in a version-controlled repository</li>
+                <li><span class="check-ok">✔</span>Authentication requirements documented</li>
+                <li><span class="check-ok">✔</span>Data handling approach noted</li>
+                <li><span class="check-ok">✔</span>Deployment target preference selected</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="grid-column:1/-1;">
+            <div class="card-body">
+              <h3 style="font-size:.875rem;font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-500);">Deployment steps</h3>
+              <p style="font-size:.8125rem;color:var(--text-muted);margin-bottom:16px;">Placeholder workflow — actual process will be documented once the backend is built.</p>
+              <div class="step-pills">
+                <div class="step-pill"><div class="sn">Step 1</div><div class="st">Submit registration form</div></div>
+                <div class="step-pill"><div class="sn">Step 2</div><div class="st">Review &amp; approval</div></div>
+                <div class="step-pill"><div class="sn">Step 3</div><div class="st">Azure provisioning</div></div>
+                <div class="step-pill"><div class="sn">Step 4</div><div class="st">CI/CD pipeline setup</div></div>
+                <div class="step-pill"><div class="sn">Step 5</div><div class="st">Published to portal</div></div>
+              </div>
+              <div style="margin-top:16px;">
+                <span class="badge badge-soon">Planned workflow · Mocked in prototype</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:20px;">
+          <a href="apps.html" class="btn btn-red">Register an app →</a>
+        </div>
+      </div>
+
+      <!-- Tool path -->
+      <div class="path-detail" id="path-tool">
+        <div style="display:grid;gap:20px;grid-template-columns:1fr 1fr;">
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-size:.875rem;font-weight:700;margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-500);">Qualifies if your project…</h3>
+              <ul class="checklist">
+                <li><span class="check-ok">✔</span>Is a utility, helper, or sandbox experiment</li>
+                <li><span class="check-ok">✔</span>Runs in a browser without backend infrastructure</li>
+                <li><span class="check-ok">✔</span>Doesn't require authentication or user accounts</li>
+                <li><span class="check-ok">✔</span>Is intended for personal or small-team use</li>
+                <li><span class="check-ok">✔</span>Is in early or experimental state</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-size:.875rem;font-weight:700;margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-500);">What you'll need</h3>
+              <ul class="checklist">
+                <li><span class="check-ok">✔</span>Tool name and short purpose description</li>
+                <li><span class="check-ok">✔</span>Owner name so others can contact you</li>
+                <li><span class="check-ok">✔</span>Repository URL (optional for sandbox tools)</li>
+                <li><span class="check-ok">✔</span>Deployment URL if already live (optional)</li>
+                <li><span class="check-ok">✔</span>Category tag</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="grid-column:1/-1;">
+            <div class="card-body">
+              <h3 style="font-size:.875rem;font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-500);">How it works</h3>
+              <p style="font-size:.8125rem;color:var(--text-muted);margin-bottom:16px;">Submitting a tool is simple. No approval queue for lightweight tools.</p>
+              <div class="step-pills">
+                <div class="step-pill"><div class="sn">Step 1</div><div class="st">Fill in the tool form</div></div>
+                <div class="step-pill"><div class="sn">Step 2</div><div class="st">Auto-listed in directory</div></div>
+                <div class="step-pill"><div class="sn">Step 3</div><div class="st">Colleagues can discover it</div></div>
+              </div>
+              <div style="margin-top:16px;">
+                <span class="badge badge-soon">Planned workflow · Mocked in prototype</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:20px;">
+          <a href="tools.html" class="btn btn-red">Submit a tool →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">VibeCode &amp; AI Portal</div>
+    <div>Nexteer Automotive · Internal Use Only</div>
+    <div class="footer-note">Frontend-only prototype · No data is persisted</div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

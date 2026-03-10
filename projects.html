@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — VibeCode & AI Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-badge">VC</span>
+      VibeCode &amp; AI Portal
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="apps.html">Apps</a></li>
+      <li><a href="deploy.html">Deploy</a></li>
+      <li><a href="agents.html">Agents</a></li>
+    </ul>
+    <button class="nav-hamburger">☰</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="page-header">
+    <div class="container">
+      <div class="eyebrow">Projects</div>
+      <h1>Project directory</h1>
+      <p>All tools and apps built by VibeCoders at Nexteer. Filter by type, status, or owner.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+
+      <div class="filter-bar">
+        <span class="filter-lbl">Filter:</span>
+        <input type="text" id="search-input" placeholder="Search by name, purpose, or owner…" />
+        <select id="filter-type">
+          <option value="">All types</option>
+          <option value="Tool">Tool</option>
+          <option value="App">App</option>
+        </select>
+        <select id="filter-status">
+          <option value="">All statuses</option>
+          <option value="Sandbox">Sandbox</option>
+          <option value="Experimental">Experimental</option>
+          <option value="Pilot">Pilot</option>
+          <option value="Registered App">Registered App</option>
+        </select>
+        <select id="filter-owner">
+          <option value="">All owners</option>
+        </select>
+      </div>
+
+      <div class="card-grid" id="project-grid">
+        <!-- Rendered by script.js -->
+      </div>
+
+      <div id="no-results">
+        <p style="font-size:1.0625rem;margin-bottom:6px;font-weight:600;">No projects match your filters.</p>
+        <p style="font-size:.875rem;">Try clearing a filter or searching by a different term.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">VibeCode &amp; AI Portal</div>
+    <div>Nexteer Automotive · Internal Use Only</div>
+    <div class="footer-note">Frontend-only prototype · No data is persisted</div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

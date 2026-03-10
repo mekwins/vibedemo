@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apps — VibeCode & AI Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-badge">VC</span>
+      VibeCode &amp; AI Portal
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="apps.html" class="active">Apps</a></li>
+      <li><a href="deploy.html">Deploy</a></li>
+      <li><a href="agents.html">Agents</a></li>
+    </ul>
+    <button class="nav-hamburger">☰</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="page-header">
+    <div class="container">
+      <div class="eyebrow">Apps</div>
+      <h1>Registered apps</h1>
+      <p>Apps follow the governed registration path — they require structure, authentication, and go through a review and approval workflow.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div style="display:grid;gap:40px;grid-template-columns:1fr 1fr;">
+
+        <!-- Apps list -->
+        <div>
+          <h3 style="font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--gray-500);margin-bottom:16px;">Current apps</h3>
+          <div style="display:flex;flex-direction:column;gap:14px;" id="apps-list"></div>
+        </div>
+
+        <!-- Registration form -->
+        <div>
+          <h3 style="font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--gray-500);margin-bottom:16px;">Register an app</h3>
+          <div class="form-wrap">
+            <div class="form-note">
+              📋 &nbsp;App registration is the formal path for internal applications. Your submission will enter a review and approval workflow. Required fields are marked with an asterisk.
+            </div>
+
+            <form id="app-form" novalidate>
+              <div class="form-group">
+                <label for="app-name">App name <span class="req">*</span></label>
+                <input type="text" id="app-name" placeholder="e.g. Project Intake Assistant" />
+                <div class="error-msg" id="app-name-err">App name is required.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="app-purpose">Purpose <span class="req">*</span></label>
+                <textarea id="app-purpose" rows="3" placeholder="What problem does this app solve? Who will use it?"></textarea>
+                <div class="error-msg" id="app-purpose-err">Please describe the app purpose.</div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="app-biz-owner">Business owner <span class="req">*</span></label>
+                  <input type="text" id="app-biz-owner" placeholder="Name / role" />
+                  <div class="error-msg" id="app-biz-owner-err">Business owner is required.</div>
+                </div>
+                <div class="form-group">
+                  <label for="app-tech-owner">Technical owner <span class="req">*</span></label>
+                  <input type="text" id="app-tech-owner" placeholder="Name / role" />
+                  <div class="error-msg" id="app-tech-owner-err">Technical owner is required.</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="app-repo">Repo URL <span class="req">*</span></label>
+                <input type="url" id="app-repo" placeholder="https://…" />
+                <div class="error-msg" id="app-repo-err">Repo URL is required for app registration.</div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="app-deployment-target">Deployment target</label>
+                  <select id="app-deployment-target">
+                    <option value="">Select…</option>
+                    <option>Azure App Service</option>
+                    <option>Azure Container Apps</option>
+                    <option>Azure Static Web Apps</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="app-environment">Environment type</label>
+                  <select id="app-environment">
+                    <option value="">Select…</option>
+                    <option>Internal Pilot</option>
+                    <option>Internal Production</option>
+                    <option>Dev / Sandbox</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:.875rem;">
+                    <input type="checkbox" id="app-auth" style="width:auto;" />
+                    Authentication required
+                  </label>
+                </div>
+                <div class="form-group">
+                  <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:.875rem;">
+                    <input type="checkbox" id="app-db" style="width:auto;" />
+                    Database required
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="app-notes">Notes for review</label>
+                <textarea id="app-notes" rows="3" placeholder="Any context that would help reviewers understand this app…"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-red" style="width:100%;justify-content:center;">Submit for review</button>
+            </form>
+
+            <div class="success-msg" id="app-success">
+              <h4>App registration received (prototype mode)</h4>
+              <p>This is a frontend-only prototype. The app registration was not saved. In the real portal, this submission would enter a review, approval, and deployment workflow.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">VibeCode &amp; AI Portal</div>
+    <div>Nexteer Automotive · Internal Use Only</div>
+    <div class="footer-note">Frontend-only prototype · No data is persisted</div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

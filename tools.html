@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tools — VibeCode & AI Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-badge">VC</span>
+      VibeCode &amp; AI Portal
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="tools.html" class="active">Tools</a></li>
+      <li><a href="apps.html">Apps</a></li>
+      <li><a href="deploy.html">Deploy</a></li>
+      <li><a href="agents.html">Agents</a></li>
+    </ul>
+    <button class="nav-hamburger">☰</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="page-header">
+    <div class="container">
+      <div class="eyebrow">Tools</div>
+      <h1>Internal tools</h1>
+      <p>Lightweight utilities that use the simpler publishing path. No approval queue — just fill in the form and get listed.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div style="display:grid;gap:40px;grid-template-columns:1fr 1fr;">
+
+        <!-- Tools list -->
+        <div>
+          <h3 style="font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--gray-500);margin-bottom:16px;">Current tools</h3>
+          <div style="display:flex;flex-direction:column;gap:14px;" id="tools-list"></div>
+        </div>
+
+        <!-- Submit form -->
+        <div>
+          <h3 style="font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--gray-500);margin-bottom:16px;">Submit a tool</h3>
+          <div class="form-wrap">
+            <div class="form-note">
+              ℹ️ &nbsp;Tool publishing is intentionally lightweight. Fill in what you have — repo and deployment URLs are optional for early-stage work.
+            </div>
+
+            <form id="tool-form" novalidate>
+              <div class="form-group">
+                <label for="tool-name">Project name <span class="req">*</span></label>
+                <input type="text" id="tool-name" placeholder="e.g. Release Notes Formatter" />
+                <div class="error-msg" id="tool-name-err">Project name is required.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="tool-purpose">Purpose <span class="req">*</span></label>
+                <textarea id="tool-purpose" rows="3" placeholder="What does this tool do and who is it for?"></textarea>
+                <div class="error-msg" id="tool-purpose-err">Please describe the purpose of your tool.</div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="tool-owner">Owner</label>
+                  <input type="text" id="tool-owner" placeholder="Your name" />
+                </div>
+                <div class="form-group">
+                  <label for="tool-category">Category</label>
+                  <select id="tool-category">
+                    <option value="">Select…</option>
+                    <option>AI / Prompt Engineering</option>
+                    <option>Developer Productivity</option>
+                    <option>Productivity / AI</option>
+                    <option>Deployment / DevOps</option>
+                    <option>Reporting</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="tool-repo">Repo URL</label>
+                  <input type="url" id="tool-repo" placeholder="https://…" />
+                  <div class="hint">Optional for early-stage tools.</div>
+                </div>
+                <div class="form-group">
+                  <label for="tool-deploy-url">Deployment URL</label>
+                  <input type="url" id="tool-deploy-url" placeholder="https://…" />
+                  <div class="hint">Optional — share if it's live.</div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-red" style="width:100%;justify-content:center;">Submit tool</button>
+            </form>
+
+            <div class="success-msg" id="tool-success">
+              <h4>Tool submission received (prototype mode)</h4>
+              <p>This is a frontend-only prototype. The tool was not saved. In the real portal, this submission would be added to the tool catalog or routed for lightweight review.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">VibeCode &amp; AI Portal</div>
+    <div>Nexteer Automotive · Internal Use Only</div>
+    <div class="footer-note">Frontend-only prototype · No data is persisted</div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

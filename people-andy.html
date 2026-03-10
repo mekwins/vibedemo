@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andy — VibeCode & AI Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-person="andy">
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-badge">VC</span>
+      VibeCode &amp; AI Portal
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="people.html" class="active">People</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="apps.html">Apps</a></li>
+      <li><a href="deploy.html">Deploy</a></li>
+      <li><a href="agents.html">Agents</a></li>
+    </ul>
+    <button class="nav-hamburger">☰</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- Profile hero -->
+  <div class="profile-hero">
+    <div class="container">
+      <a href="people.html" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.45);font-size:.8125rem;font-weight:600;margin-bottom:20px;text-decoration:none;">
+        ← Back to People
+      </a>
+      <div class="profile-hero-inner">
+        <div class="profile-avatar-lg" style="background:#e8002d;">A</div>
+        <div class="profile-hero-meta">
+          <h1>Andy</h1>
+          <div class="role">Engineering Manager, Connected Software Platform</div>
+          <div class="focus">AI strategy · platform governance · tooling sponsorship</div>
+          <p class="profile-bio-text">
+            Andy leads a team building connected-vehicle software and champions AI-assisted tooling
+            across the organization. He sponsors several VibeCode initiatives and helps teams
+            navigate the tool-to-app lifecycle.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
+            <span class="badge badge-soon">AI Strategy</span>
+            <span class="badge badge-soon">Platform</span>
+            <span class="badge badge-soon">Leadership</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Projects -->
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Repository</div>
+        <h2>Andy's projects</h2>
+        <p>Tools and apps owned or sponsored by Andy.</p>
+      </div>
+      <div class="card-grid" id="person-projects">
+        <!-- Rendered by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Links placeholder -->
+  <div class="section-sm" style="border-top:1px solid var(--border);">
+    <div class="container">
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:16px;">Links</h3>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#" class="btn btn-outline">GitHub Profile ↗</a>
+        <a href="#" class="btn btn-outline">Internal Wiki ↗</a>
+        <a href="#" class="btn btn-outline">Team Page ↗</a>
+      </div>
+      <p style="margin-top:12px;font-size:.8125rem;color:var(--text-muted);">
+        <span class="badge badge-soon">Placeholder links · Not connected in prototype</span>
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">VibeCode &amp; AI Portal</div>
+    <div>Nexteer Automotive · Internal Use Only</div>
+    <div class="footer-note">Frontend-only prototype · No data is persisted</div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

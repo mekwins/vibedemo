@@ -194,6 +194,87 @@ const ALL_PROJECTS = [
   ...MOCK_APPS.map(a => ({ ...a, type: "App" }))
 ];
 
+const MCP_SERVERS = [
+  {
+    id: "mcp-nexteer-core",
+    name: "Nexteer Core Platform",
+    category: "Internal Platform",
+    description: "Core Nexteer internal platform MCP server. Provides access to organizational data, employee directory, project metadata, and internal knowledge base.",
+    owner: "Platform Engineering",
+    status: "Active",
+    version: "2.4.1",
+    icon: "🏭",
+    connectionString: "mcp+https://mcp.internal.nexteer.com/core",
+    apiKey: "nxt_live_sk_7Xk2mPqR9vLdJwT4cBnY3hZeA8sUfG1o",
+    clientId: "nxt-core-client-00f3a92b",
+    scopes: ["org:read", "directory:read", "projects:read", "knowledge:query"],
+    docs: "#",
+    tags: ["Internal", "Directory", "Knowledge"],
+    exampleConfig: `{
+  "mcpServers": {
+    "nexteer-core": {
+      "url": "mcp+https://mcp.internal.nexteer.com/core",
+      "apiKey": "nxt_live_sk_7Xk2mPqR9vLdJwT4cBnY3hZeA8sUfG1o",
+      "clientId": "nxt-core-client-00f3a92b",
+      "scopes": ["org:read", "directory:read", "projects:read"]
+    }
+  }
+}`
+  },
+  {
+    id: "mcp-nexteer-sales",
+    name: "Sales System",
+    category: "Sales & CRM",
+    description: "MCP server bridging the Nexteer sales platform. Exposes customer accounts, opportunity pipeline, quote history, and regional sales data to AI assistants and internal tools.",
+    owner: "Sales Operations",
+    status: "Active",
+    version: "1.8.0",
+    icon: "📊",
+    connectionString: "mcp+https://mcp.internal.nexteer.com/sales",
+    apiKey: "nxt_sales_sk_R5pWmKx3TdQeH8vC2jNaL6yBsUfZ9gXo",
+    clientId: "nxt-sales-client-4d1e7c83",
+    scopes: ["accounts:read", "opportunities:read", "quotes:read", "pipeline:read"],
+    docs: "#",
+    tags: ["Sales", "CRM", "Pipeline"],
+    exampleConfig: `{
+  "mcpServers": {
+    "nexteer-sales": {
+      "url": "mcp+https://mcp.internal.nexteer.com/sales",
+      "apiKey": "nxt_sales_sk_R5pWmKx3TdQeH8vC2jNaL6yBsUfZ9gXo",
+      "clientId": "nxt-sales-client-4d1e7c83",
+      "scopes": ["accounts:read", "opportunities:read", "quotes:read"]
+    }
+  }
+}`
+  },
+  {
+    id: "mcp-nexteer-gps",
+    name: "GPS & Fleet System",
+    category: "Connected Vehicle",
+    description: "Real-time GPS and fleet telemetry MCP server. Provides vehicle location streams, route history, geofencing events, and fleet health signals for connected vehicle applications.",
+    owner: "Vehicle Intelligence",
+    status: "Pilot",
+    version: "0.9.4",
+    icon: "🛰️",
+    connectionString: "mcp+https://mcp.internal.nexteer.com/gps",
+    apiKey: "nxt_gps_sk_9VnLpDe2KqTwH7mCxB4rZs8YjUaF3oGi",
+    clientId: "nxt-gps-client-8b2f0d51",
+    scopes: ["fleet:read", "telemetry:stream", "geofence:read", "routes:read"],
+    docs: "#",
+    tags: ["GPS", "Fleet", "Telemetry", "Real-time"],
+    exampleConfig: `{
+  "mcpServers": {
+    "nexteer-gps": {
+      "url": "mcp+https://mcp.internal.nexteer.com/gps",
+      "apiKey": "nxt_gps_sk_9VnLpDe2KqTwH7mCxB4rZs8YjUaF3oGi",
+      "clientId": "nxt-gps-client-8b2f0d51",
+      "scopes": ["fleet:read", "telemetry:stream", "geofence:read"]
+    }
+  }
+}`
+  }
+];
+
 function badgeClass(status) {
   const map = {
     "Sandbox": "badge-sandbox",

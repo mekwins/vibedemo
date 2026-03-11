@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP Store — VibeCode & AI Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-badge">VC</span>
+      VibeCode &amp; AI Portal
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="apps.html">Apps</a></li>
+      <li><a href="deploy.html">Deploy</a></li>
+      <li><a href="agents.html">Agents</a></li>
+      <li><a href="mcp.html" class="active">MCP Store</a></li>
+    </ul>
+    <button class="nav-hamburger">☰</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="page-header">
+    <div class="container">
+      <div class="eyebrow">MCP Store</div>
+      <h1>Model Context Protocol Servers</h1>
+      <p>Internal MCP servers available for connecting AI tools and agents to Nexteer systems. Copy connection strings and API keys directly from each tile.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+
+      <!-- Info banner -->
+      <div style="background:#0f172a;border-radius:var(--radius);padding:18px 24px;margin-bottom:32px;display:flex;gap:16px;align-items:flex-start;border:1px solid rgba(255,255,255,.08);">
+        <span style="font-size:1.25rem;flex-shrink:0;margin-top:1px;">🔌</span>
+        <div>
+          <div style="font-size:.875rem;font-weight:700;color:#e2e8f0;margin-bottom:4px;">What is MCP?</div>
+          <div style="font-size:.8125rem;color:rgba(255,255,255,.5);line-height:1.65;">
+            Model Context Protocol (MCP) is an open standard that lets AI assistants securely connect to internal data sources and systems.
+            Each server below exposes a set of capabilities your AI tools can call.
+            Use the connection string and API key from each tile to configure your client.
+          </div>
+        </div>
+      </div>
+
+      <!-- MCP cards grid -->
+      <div class="card-grid" id="mcp-grid" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr));"></div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- Config modal -->
+<div class="modal-backdrop" id="config-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-title">Example Configuration</h3>
+      <button class="modal-close" id="modal-close-btn">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:.875rem;color:var(--text-muted);margin-bottom:16px;line-height:1.65;">
+        Add the following to your <code style="background:var(--bg);padding:2px 6px;border-radius:3px;font-size:.8125rem;">mcp.json</code> or MCP client configuration file.
+      </p>
+      <div class="code-block" id="modal-code">
+        <button class="code-copy-btn" id="code-copy-btn">Copy</button>
+        <span id="modal-code-content"></span>
+      </div>
+      <p style="font-size:.78rem;color:var(--text-muted);margin-top:14px;">
+        <span class="badge badge-soon">Prototype · Keys are for demonstration only</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">VibeCode &amp; AI Portal</div>
+    <div>Nexteer Automotive · Internal Use Only</div>
+    <div class="footer-note">Frontend-only prototype · No data is persisted · Keys shown are not real</div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script>
+// MCP page logic
+document.addEventListener('DOMContentLoaded', () => {
+  const grid = document.getElementById('mcp-grid');
+  const modal = document.getElementById('config-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalCodeContent = document.getElementById('modal-code-content');
+  const modalCloseBtn = document.getElementById('modal-close-btn');
+  const codeCopyBtn = document.getElementById('code-copy-btn');
+
+  function maskKey(key) {
+    return key.substring(0, 12) + '••••••••••••••••' + key.slice(-4);
+  }
+
+  function statusClass(s) {
+    return s === 'Active' ? 'active' : 'pilot';
+  }
+
+  grid.innerHTML = MCP_SERVERS.map(s => `
+    <div class="mcp-card">
+      <div class="mcp-card-top">
+        <div class="mcp-icon-row">
+          <div class="mcp-icon">${s.icon}</div>
+          <span class="mcp-status-dot ${statusClass(s.status)}">
+            <span class="dot"></span>${s.status}
+          </span>
+        </div>
+        <div class="mcp-name">${s.name}</div>
+        <div class="mcp-owner">${s.owner} &middot; v${s.version}</div>
+        <div class="mcp-desc">${s.description}</div>
+        <div class="mcp-tags">${s.tags.map(t => `<span class="mcp-tag">${t}</span>`).join('')}</div>
+      </div>
+
+      <div class="mcp-conn-block">
+        <div class="mcp-conn-label">Connection String</div>
+        <div class="mcp-conn-row">
+          <div class="mcp-conn-string" title="${s.connectionString}">${s.connectionString}</div>
+          <button class="mcp-copy-btn" onclick="copyToClipboard('${s.connectionString}', this)">Copy</button>
+        </div>
+      </div>
+
+      <div class="mcp-key-block">
+        <div class="mcp-key-row">
+          <span class="mcp-key-label">API Key</span>
+          <span class="mcp-key-val masked" id="key-${s.id}">${maskKey(s.apiKey)}</span>
+          <button class="mcp-copy-btn" style="font-size:.7rem;padding:5px 10px;" onclick="revealKey('${s.id}', '${s.apiKey}', this)">Reveal</button>
+          <button class="mcp-copy-btn" style="font-size:.7rem;padding:5px 10px;" onclick="copyToClipboard('${s.apiKey}', this)">Copy</button>
+        </div>
+        <div class="mcp-key-row">
+          <span class="mcp-key-label">Client ID</span>
+          <span class="mcp-key-val">${s.clientId}</span>
+          <button class="mcp-copy-btn" style="font-size:.7rem;padding:5px 10px;" onclick="copyToClipboard('${s.clientId}', this)">Copy</button>
+        </div>
+      </div>
+
+      <div class="mcp-scopes">
+        ${s.scopes.map(sc => `<span class="mcp-scope">${sc}</span>`).join('')}
+      </div>
+
+      <div class="mcp-card-foot">
+        <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center;" onclick="openConfig('${s.id}')">
+          View config snippet
+        </button>
+        <a href="${s.docs}" class="btn btn-red btn-sm">Docs ↗</a>
+      </div>
+    </div>
+  `).join('');
+
+  // Copy to clipboard
+  window.copyToClipboard = (text, btn) => {
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1800);
+    });
+  };
+
+  // Reveal key
+  window.revealKey = (id, fullKey, btn) => {
+    const el = document.getElementById('key-' + id);
+    if (btn.textContent === 'Reveal') {
+      el.textContent = fullKey;
+      el.classList.remove('masked');
+      btn.textContent = 'Hide';
+    } else {
+      el.textContent = fullKey.substring(0, 12) + '••••••••••••••••' + fullKey.slice(-4);
+      el.classList.add('masked');
+      btn.textContent = 'Reveal';
+    }
+  };
+
+  // Open config modal
+  window.openConfig = (id) => {
+    const s = MCP_SERVERS.find(x => x.id === id);
+    if (!s) return;
+    modalTitle.textContent = s.name + ' — Config Snippet';
+    modalCodeContent.textContent = s.exampleConfig;
+    modal.classList.add('open');
+  };
+
+  // Close modal
+  modalCloseBtn.addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+  // Copy config code
+  codeCopyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(modalCodeContent.textContent).then(() => {
+      codeCopyBtn.textContent = 'Copied!';
+      codeCopyBtn.classList.add('copied');
+      setTimeout(() => { codeCopyBtn.textContent = 'Copy'; codeCopyBtn.classList.remove('copied'); }, 1800);
+    });
+  });
+});
+</script>
+</body>
+</html>
